@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCheck - AI Spot Recommender</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    
+    /* Διορθωμένο Heart Pop Animation */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .heart-active svg { animation: heartPop 0.3s ease-in-out forwards; fill: #8b5cf6; color: #8b5cf6; }
+    
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob { animation: blob 8s infinite; }
+    .animation-delay-2000 { animation-delay: 2s; }
+    
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 flex items-center justify-center min-h-screen p-0 sm:p-4 antialiased overflow-hidden">
+
+  <!-- Mobile Frame -->
+  <div class="w-full max-w-sm h-screen sm:h-[85vh] bg-[#0b0f19] sm:rounded-[2.5rem] shadow-2xl border-[6px] border-slate-900 flex flex-col relative overflow-hidden ring-1 ring-white/10">
+
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-0 left-10 w-64 h-64 bg-violet-600/30 rounded-full mix-blend-screen filter blur-[64px] opacity-60 animate-blob"></div>
+      <div class="absolute top-40 right-10 w-64 h-64 bg-fuchsia-600/20 rounded-full mix-blend-screen filter blur-[64px] opacity-60 animate-blob animation-delay-2000"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="px-6 pt-12 pb-5 glass-panel sticky top-0 z-30 flex justify-between items-center rounded-b-3xl">
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div class="absolute inset-0 bg-violet-500 blur-md opacity-50 rounded-full animate-pulse"></div>
+          <div class="relative bg-slate-900 p-2 rounded-xl border border-violet-500/50">
+            <i data-lucide="sparkles" class="w-5 h-5 text-violet-400"></i>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-xl font-black tracking-tight bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">VibeCheck</h1>
+          <p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Smart Recommender</p>
+        </div>
+      </div>
+      <button data-event="open_profile" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition relative z-10">
+        <i data-lucide="user" class="w-5 h-5 text-slate-300"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-7 relative z-10 pb-36">
+
+      <section class="glass-panel p-5 rounded-3xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-violet-600/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="text-[10px] font-bold text-emerald-400 uppercase">AI Match Active</span>
+          </div>
+          <span class="text-[11px] text-slate-400 font-medium">Vibe Profile #2</span>
+        </div>
+        <h2 class="text-lg font-bold text-white leading-tight">The "Budget Explorer"</h2>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Βάσει του ιστορικού σου, το σύστημα έχει προσαρμόσει τις προτάσεις σου για φοιτητικό budget, χαλαρές εξόδους και μέρη κοντά στο ΟΠΑ.</p>
+      </section>
+
+      <section class="flex items-center justify-between p-3 rounded-2xl bg-slate-800/60 border border-slate-700/50 backdrop-blur-sm">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">🌧️</span>
+          <div>
+            <p class="text-xs font-bold text-slate-200">Βροχερός Καιρός</p>
+            <p class="text-[9px] text-slate-400 uppercase tracking-wide">Προτεραιοτητα σε εσωτερικους χωρους</p>
+          </div>
+        </div>
+        <div class="px-2 py-1 rounded bg-slate-900 text-[8px] font-bold text-slate-500 border border-slate-800">LIVE API</div>
+      </section>
+
+      <!-- Vibe Selector με Βελάκια Πλοήγησης -->
+      <section>
+        <h3 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3 ml-1">Τι ψαχνεις σημερα;</h3>
+        <div class="relative flex items-center">
+          
+          <button id="scrollLeftBtn" class="absolute -left-3 z-20 p-1.5 bg-slate-800 text-slate-300 rounded-full shadow-lg border border-slate-600 hidden hover:text-violet-400 transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth w-full px-1" id="vibeFilters">
+            <button data-vibe="chill" data-event="filter_chill" class="vibe-btn active px-5 py-3 rounded-2xl text-xs font-bold bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-lg shadow-violet-900/30 transition-all flex-shrink-0 border border-violet-500/50 transform scale-100">
+              ☕ Coffee & Chill
+            </button>
+            <button data-vibe="drinks" data-event="filter_drinks" class="vibe-btn px-5 py-3 rounded-2xl text-xs font-bold bg-slate-800/80 text-slate-400 border border-slate-700/50 hover:bg-slate-800 transition-all flex-shrink-0">
+              🍻 After-Class Drinks
+            </button>
+            <button data-vibe="party" data-event="filter_party" class="vibe-btn px-5 py-3 rounded-2xl text-xs font-bold bg-slate-800/80 text-slate-400 border border-slate-700/50 hover:bg-slate-800 transition-all flex-shrink-0">
+              🪩 Weekend Party
+            </button>
+          </div>
+
+          <button id="scrollRightBtn" class="absolute -right-3 z-20 p-1.5 bg-slate-800 text-slate-300 rounded-full shadow-lg border border-slate-600 hover:text-violet-400 transition">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          
+        </div>
+      </section>
+
+      <div id="aiLoader" class="hidden flex-col items-center justify-center py-10 space-y-4">
+        <i data-lucide="loader-2" class="w-8 h-8 text-violet-500 animate-spin"></i>
+        <p class="text-xs font-medium text-violet-400 animate-pulse">Ανάλυση real-time δεδομένων...</p>
+      </div>
+
+      <section class="space-y-5" id="recommendationsContainer"></section>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="absolute bottom-6 left-6 right-6 glass-panel rounded-3xl h-16 flex justify-around items-center z-40 border-slate-700 shadow-2xl">
+      <button class="flex flex-col items-center gap-1 text-violet-400 transform transition active:scale-95">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+      </button>
+      <button data-event="nav_saved" class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300 transform transition active:scale-95">
+        <i data-lucide="bookmark" class="w-5 h-5"></i>
+      </button>
+      <button data-event="nav_analytics" class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300 transform transition active:scale-95">
+        <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="analyticsToast" class="absolute top-12 left-1/2 -translate-x-1/2 bg-slate-800/90 backdrop-blur border border-emerald-500/30 text-emerald-400 text-[10px] font-bold px-4 py-2 rounded-full shadow-2xl transform -translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+      <span id="toastMessage">Ενέργεια καταγράφηκε</span>
+    </div>
+
+  </div>
+
+  <script>
+    const venueData = {
+      chill: [
+        {
+          id: "spot_01",
+          name: "Yellow Cafe & Roastery",
+          category: "Specialty Coffee",
+          matchScore: 98,
+          metrics: ["€", "400m", "Quiet"],
+          reason: "Ταιριάζει απόλυτα στις συνήθειές σου. Ο εσωτερικός χώρος είναι ιδανικός για τη βροχή.",
+          socialProof: "🔥 12 άτομα με παρόμοιο προφίλ είναι εδώ",
+          image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "spot_02",
+          name: "Kick",
+          category: "Concept Store / Κυψέλη",
+          matchScore: 94,
+          metrics: ["€€", "800m", "Cozy"],
+          reason: "Ιδανικό για λάπτοπ και διάβασμα, πολύ δημοφιλές στο δικό σου cluster.",
+          socialProof: "☕ 5 άτομα διαβάζουν εδώ τώρα",
+          image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "spot_03",
+          name: "Third Place",
+          category: "Specialty Coffee",
+          matchScore: 89,
+          metrics: ["€€", "1.2km", "Creative"],
+          reason: "Ανεβασμένο match λόγω της προτίμησής σου σε alternative χώρους.",
+          socialProof: "📈 Trending: +15 check-ins την τελευταία ώρα",
+          image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80"
+        }
+      ],
+      drinks: [
+        {
+          id: "spot_04",
+          name: "Arch Beer House",
+          category: "Craft Beers",
+          matchScore: 95,
+          metrics: ["€€", "800m", "Lively"],
+          reason: "Ιδανικό για μεγάλες παρέες, με φοιτητικές τιμές και ζωντανή ατμόσφαιρα.",
+          socialProof: "⚡ High Demand: Σχεδόν γεμάτο!",
+          image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "spot_05",
+          name: "Au Revoir",
+          category: "Classic Bar / Πατησίων",
+          matchScore: 91,
+          metrics: ["€", "600m", "Vintage"],
+          reason: "Κοντά στη σχολή και απόλυτα ευθυγραμμισμένο με τη χαλαρή διάθεση που επιλέξατε.",
+          socialProof: "🍸 Ιστορικό στέκι - 8 κλεισμένα τραπέζια",
+          image: "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "spot_06",
+          name: "Upupa Epops",
+          category: "Cocktail Bar",
+          matchScore: 86,
+          metrics: ["€€", "2.5km", "Vibrant"],
+          reason: "Εξαιρετική εναλλακτική αν θέλετε να απομακρυνθείτε λίγο από το κέντρο.",
+          socialProof: "🔥 Hot right now",
+          image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80"
+        }
+      ],
+      party: [
+        {
+          id: "spot_07",
+          name: "Six D.O.G.S",
+          category: "Alternative / Techno",
+          matchScore: 97,
+          metrics: ["€€", "2.1km", "Loud"],
+          reason: "Υψηλή ταύτιση με τα ηλεκτρονικά ακούσματα και τη φοιτητική κοινότητα.",
+          socialProof: "🎟️ 45 άτομα από ΟΠΑ έχουν κάνει κράτηση",
+          image: "https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "spot_08",
+          name: "Lohan Nightclub",
+          category: "Mainstream Club",
+          matchScore: 88,
+          metrics: ["€€€", "3.2km", "Loud"],
+          reason: "Κορυφαία επιλογή για το Σαββατοκύριακο με βάση τις προηγούμενες αναζητήσεις.",
+          socialProof: "🕺 Guest DJ tonight",
+          image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80"
+        }
+      ]
+    };
+
+    function renderSpots(vibeKey) {
+      const container = document.getElementById("recommendationsContainer");
+      const loader = document.getElementById("aiLoader");
+      
+      container.innerHTML = "";
+      loader.classList.remove("hidden");
+      loader.classList.add("flex");
+
+      setTimeout(() => {
+        loader.classList.remove("flex");
+        loader.classList.add("hidden");
+
+        const spots = venueData[vibeKey] || [];
+        spots.forEach((spot, index) => {
+          const card = document.createElement("article");
+          card.className = "bg-slate-900/50 rounded-[24px] border border-slate-800/80 overflow-hidden animate-card relative backdrop-blur-sm";
+          card.style.animationDelay = `${index * 0.15}s`;
+          
+          card.innerHTML = `
+            <div class="h-40 w-full relative">
+              <img src="${spot.image}" alt="${spot.name}" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+              <div class="absolute top-4 right-4 glass-panel px-3 py-1.5 rounded-full text-violet-300 font-bold text-xs flex items-center gap-1.5 shadow-xl">
+                <i data-lucide="target" class="w-3.5 h-3.5 text-violet-400"></i> ${spot.matchScore}% Match
+              </div>
+            </div>
+            <div class="p-5 -mt-4 relative z-10">
+              <div class="flex justify-between items-start mb-1">
+                <div>
+                  <h4 class="font-black text-slate-100 text-lg">${spot.name}</h4>
+                  <p class="text-xs text-slate-400 font-medium">${spot.category}</p>
+                </div>
+                <button class="heart-btn w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-violet-400 transition cursor-pointer">
+                  <i data-lucide="heart" class="w-4 h-4 transition-all"></i>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5 mt-1 mb-3">
+                <p class="text-[10px] font-bold text-orange-400 tracking-wide">${spot.socialProof}</p>
+              </div>
+              
+              <div class="flex gap-2 mb-4">
+                ${spot.metrics.map(m => `<span class="px-2 py-1 rounded-md bg-slate-800/50 text-[10px] text-slate-300 font-medium border border-slate-700/50">${m}</span>`).join('')}
+              </div>
+
+              <div class="p-3 rounded-xl bg-violet-950/20 border border-violet-900/30 flex gap-2.5 mb-4">
+                <i data-lucide="sparkles" class="w-4 h-4 text-violet-400 flex-shrink-0 mt-0.5"></i>
+                <p class="text-[11px] text-violet-200/80 leading-relaxed">${spot.reason}</p>
+              </div>
+
+              <div class="flex gap-2">
+                <button data-event="view_details" class="flex-1 py-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition flex items-center justify-center gap-2">
+                  Κράτηση <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button data-event="share_venue" class="px-4 py-3 rounded-xl bg-violet-600/10 hover:bg-violet-600/20 text-violet-400 border border-violet-500/30 transition flex items-center justify-center gap-2 text-xs font-bold">
+                  <i data-lucide="share-2" class="w-4 h-4"></i> Παρέα
+                </button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+        
+        lucide.createIcons();
+      }, 800);
+    }
+
+    function triggerEventTracking(eventName) {
+      if (navigator.vibrate) { navigator.vibrate(50); }
+      const toast = document.getElementById("analyticsToast");
+      toast.classList.remove("-translate-y-20", "opacity-0");
+      setTimeout(() => toast.classList.add("-translate-y-20", "opacity-0"), 2000);
+      console.log(`[Analytics Tracked] ->`, eventName);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderSpots("chill");
+
+      // Scroll Logic for Filters
+      const vibeFilters = document.getElementById("vibeFilters");
+      const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+      const scrollRightBtn = document.getElementById("scrollRightBtn");
+
+      scrollRightBtn.addEventListener("click", () => vibeFilters.scrollLeft += 150);
+      scrollLeftBtn.addEventListener("click", () => vibeFilters.scrollLeft -= 150);
+
+      vibeFilters.addEventListener("scroll", () => {
+        scrollLeftBtn.style.display = vibeFilters.scrollLeft > 10 ? "block" : "none";
+        scrollRightBtn.style.display = vibeFilters.scrollLeft < (vibeFilters.scrollWidth - vibeFilters.clientWidth - 10) ? "block" : "none";
+      });
+
+      // Filter Buttons Logic
+      const filterButtons = document.querySelectorAll(".vibe-btn");
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach(b => {
+            b.classList.remove("active", "bg-gradient-to-br", "from-violet-600", "to-indigo-700", "text-white", "shadow-lg", "shadow-violet-900/30", "border-violet-500/50");
+            b.classList.add("bg-slate-800/80", "text-slate-400", "border-slate-700/50");
+          });
+          btn.classList.add("active", "bg-gradient-to-br", "from-violet-600", "to-indigo-700", "text-white", "shadow-lg", "shadow-violet-900/30", "border-violet-500/50");
+          btn.classList.remove("bg-slate-800/80", "text-slate-400", "border-slate-700/50");
+          
+          renderSpots(btn.dataset.vibe);
+          triggerEventTracking(btn.dataset.event);
+        });
+      });
+
+      // Event Delegation for dynamic buttons (Heart & Others)
+      document.body.addEventListener("click", (e) => {
+        // Heart Button Fix
+        const heartBtn = e.target.closest(".heart-btn");
+        if (heartBtn) {
+          heartBtn.classList.toggle("heart-active");
+          triggerEventTracking("save_venue");
+          return;
+        }
+
+        // Generic Analytics Fix
+        const target = e.target.closest("[data-event]");
+        if (target && !target.classList.contains("vibe-btn")) {
+          triggerEventTracking(target.dataset.event);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
